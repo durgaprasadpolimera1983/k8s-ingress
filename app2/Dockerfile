@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: app-2
-        image: joindevops/app2:1.0.0
+        image: durgaprasad1984/app2:1.0.0
         ports:
         - containerPort: 80
 ---
