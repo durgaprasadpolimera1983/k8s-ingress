@@ -18,10 +18,10 @@ spec:
         purpose: ingress-demo
     spec:
       containers:
-      - name: app-2
-        image: durgaprasad1984/app2:1.0.0
-        ports:
-        - containerPort: 80
+        - name: app-2
+          image: durgaprasad1984/app2:1.0.0
+          ports:
+            - containerPort: 80
 ---
 apiVersion: v1
 kind: Service
@@ -43,20 +43,20 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:160885265516:certificate/ba31fad4-58fe-4b63-a893-03a6ae9e8647
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:225076309075:certificate/ba31fad4-58fe-4b63-a893-03a6ae9e8647
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/tags: Environment=dev,Project=roboshop
     alb.ingress.kubernetes.io/group.name: roboshop
 spec:
   ingressClassName: alb
   rules:
-  - host: "app2.daws92s.store" # Rule
-    http: # Listener
-      paths:
-      - pathType: Prefix
-        path: "/"
-        backend:
-          service:
-            name: app-2 # app-1 service get the endpoints and add them to target group
-            port:
-              number: 80
+    - host: "app2.daws92s.store" # Rule
+      http: # Listener
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: app-2 # app-2 service gets the endpoints and adds them to target group
+                port:
+                  number: 80
